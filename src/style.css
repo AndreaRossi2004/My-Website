@@ -603,20 +603,20 @@ main {
 .contacts-grid {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
-  gap: 64px;
-  align-items: start;
+  column-gap: 64px;
+  row-gap: 24px;
+  align-items: center;
 }
 
-.contacts-info h2 {
+.contacts-heading {
   font-family: var(--font-body);
   font-size: clamp(2.4rem, 4.5vw, 3.8rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.025em;
-  margin-bottom: 24px;
 }
-.contacts-info h2 .accent { color: var(--red); font-style: italic; font-weight: 700; }
-.contacts-info p {
+.contacts-heading .accent { color: var(--red); font-style: italic; font-weight: 700; }
+.contacts-body p {
   color: var(--muted);
   font-size: 18px;
   line-height: 1.85;
@@ -691,17 +691,12 @@ footer {
   padding: 28px clamp(40px, 8vw, 120px);
   max-width: 1480px;
   margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   border-top: 1px solid var(--line);
   font-family: var(--font-mono);
   font-size: 14px;
   color: var(--fg-4);
+  text-align: center;
 }
-footer .name { color: var(--fg-2); font-weight: 600; letter-spacing: 0.08em; }
-footer a { color: var(--fg-3); text-decoration: none; margin-left: 18px; transition: color 0.2s ease;}
-footer a:hover { color: var(--red); }
 
 /* ───────────────── Reveal animation ───────────────── */
 
