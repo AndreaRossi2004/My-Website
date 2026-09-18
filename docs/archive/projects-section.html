@@ -1,0 +1,304 @@
+<!--
+  Sezione "Projects" — rimossa da src/index.html il 2026-09-18.
+  Snippet autonomo e riutilizzabile: contiene markup + CSS + testi i18n.
+
+  Per rimetterla nel sito:
+  1. Incolla il blocco <section id="projects"> qui sotto in src/index.html,
+     tra le sezioni #about e #contacts.
+  2. Incolla il blocco <style> nel file src/style.css.
+  3. Rimetti le voci i18n (proj-desc-1/2/3) nell'oggetto T in src/main.js.
+  4. Aggiungi di nuovo <a href="#projects">Projects</a> nella nav e
+     ripristina l'href="#projects" sul bottone hero primario, se necessario.
+-->
+
+<section class="section" id="projects">
+  <div class="section-meta reveal">
+    <span class="num">03</span>
+    <span>// Projects</span>
+    <span class="line"></span>
+  </div>
+
+  <div class="projects-grid">
+    <!-- Card 1 -->
+    <article class="proj-card reveal reveal-d1" data-tags="web,ui">
+      <div class="proj-card-head">
+        <div class="proj-icon">01</div>
+      </div>
+      <h3 class="proj-title">Portfolio Website</h3>
+      <div class="proj-slug">andrea-rossi/portfolio · main</div>
+      <p class="proj-desc" data-i18n="proj-desc-1">
+        Sito personale sviluppato come CV digitale, con canvas plexus,
+        effetto parallax e un'estetica developer-tools curata nei minimi dettagli.
+      </p>
+      <div class="proj-stats">
+        <span class="stat">
+          <span class="lang-dot" style="background:#f7df1e"></span>
+          JavaScript
+        </span>
+        <span class="stat">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l3 7 7 .8-5.3 4.7L18 22l-6-3.6L6 22l1.3-7.5L2 9.8 9 9z"/></svg>
+          24
+        </span>
+        <span class="stat">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 3v12a3 3 0 003 3h12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/></svg>
+          v2.6
+        </span>
+      </div>
+      <div class="proj-tags">
+        <span>HTML</span><span>CSS</span><span>Canvas</span><span>JS</span>
+      </div>
+      <div class="proj-footer">
+        <a href="#" class="proj-link">View project <span class="arr">↗</span></a>
+        <div class="proj-actions">
+          <a href="#" title="Code">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </a>
+          <a href="#" title="Live">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="proj-card reveal reveal-d2" data-tags="web,ui">
+      <div class="proj-card-head">
+        <div class="proj-icon">02</div>
+      </div>
+      <h3 class="proj-title">E-Commerce UI</h3>
+      <div class="proj-slug">andrea-rossi/shop-ui · develop</div>
+      <p class="proj-desc" data-i18n="proj-desc-2">
+        Interfaccia utente per piattaforma e-commerce con carrello dinamico,
+        filtri prodotto e checkout flow, componenti tipizzati.
+      </p>
+      <div class="proj-stats">
+        <span class="stat">
+          <span class="lang-dot" style="background:#61dafb"></span>
+          React
+        </span>
+        <span class="stat">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l3 7 7 .8-5.3 4.7L18 22l-6-3.6L6 22l1.3-7.5L2 9.8 9 9z"/></svg>
+          12
+        </span>
+        <span class="stat">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 3v12a3 3 0 003 3h12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/></svg>
+          v0.4
+        </span>
+      </div>
+      <div class="proj-tags">
+        <span>React</span><span>CSS Modules</span><span>REST API</span>
+      </div>
+      <div class="proj-footer">
+        <a href="#" class="proj-link">View project <span class="arr">↗</span></a>
+        <div class="proj-actions">
+          <a href="#" title="Code">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </a>
+          <a href="#" title="Live">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="proj-card reveal reveal-d3" data-tags="data,ui">
+      <div class="proj-card-head">
+        <div class="proj-icon">03</div>
+      </div>
+      <h3 class="proj-title">Dashboard Analytics</h3>
+      <div class="proj-slug">andrea-rossi/dash · main</div>
+      <p class="proj-desc" data-i18n="proj-desc-3">
+        Dashboard interattiva per visualizzazione dati in real-time, con grafici
+        dinamici, filtri avanzati e architettura a moduli.
+      </p>
+      <div class="proj-stats">
+        <span class="stat">
+          <span class="lang-dot" style="background:#3ddc84"></span>
+          Node.js
+        </span>
+        <span class="stat">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2l3 7 7 .8-5.3 4.7L18 22l-6-3.6L6 22l1.3-7.5L2 9.8 9 9z"/></svg>
+          31
+        </span>
+        <span class="stat">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M6 3v12a3 3 0 003 3h12"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/></svg>
+          v1.2
+        </span>
+      </div>
+      <div class="proj-tags">
+        <span>React</span><span>Chart.js</span><span>Node.js</span>
+      </div>
+      <div class="proj-footer">
+        <a href="#" class="proj-link">View project <span class="arr">↗</span></a>
+        <div class="proj-actions">
+          <a href="#" title="Code">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </a>
+          <a href="#" title="Live">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+/* ───────────────── Projects ───────────────── */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 18px;
+}
+
+.proj-card {
+  position: relative;
+  background: rgba(8, 12, 22, 0.68);
+  border: 1px solid var(--line-strong);
+  padding: 24px 24px 22px;
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+.proj-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--red);
+  transition: width 0.4s ease;
+}
+.proj-card:hover {
+  border-color: var(--line-red);
+  transform: translateY(-4px);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.5);
+}
+.proj-card:hover::before { width: 100%; }
+
+.proj-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 18px;
+  gap: 16px;
+}
+.proj-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: rgba(230,57,70,0.08);
+  border: 1px solid var(--line-red);
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--red);
+  flex-shrink: 0;
+}
+.proj-title {
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+.proj-slug {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--fg-4);
+  margin-bottom: 18px;
+}
+
+.proj-desc {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+  flex-grow: 1;
+}
+
+.proj-stats {
+  display: flex;
+  gap: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line);
+  margin-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--fg-3);
+}
+.proj-stats .stat { display: inline-flex; align-items: center; gap: 6px; }
+.proj-stats svg { width: 12px; height: 12px; stroke: currentColor; }
+.proj-stats .lang-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+}
+
+.proj-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+.proj-tags span {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  padding: 4px 8px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--line);
+}
+
+.proj-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.proj-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+  text-decoration: none;
+}
+.proj-link:hover { color: var(--red); }
+.proj-link .arr { transition: transform 0.2s ease; }
+.proj-link:hover .arr { transform: translate(2px, -2px); }
+
+.proj-actions { display: flex; gap: 8px; }
+.proj-actions a {
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+  border: 1px solid var(--line);
+  color: var(--fg-3);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.proj-actions a:hover { color: var(--red); border-color: var(--line-red); }
+.proj-actions svg { width: 14px; height: 14px; }
+</style>
+
+<!--
+  Voci i18n da rimettere nell'oggetto T in src/main.js:
+
+  'proj-desc-1': {
+    it: 'Sito personale sviluppato come CV digitale, con canvas plexus, effetto parallax e un\'estetica developer-tools curata nei minimi dettagli.',
+    en: 'Personal site built as a digital CV, with a plexus canvas, parallax effect and a meticulously crafted developer-tools aesthetic.',
+  },
+  'proj-desc-2': {
+    it: 'Interfaccia utente per piattaforma e-commerce con carrello dinamico, filtri prodotto e checkout flow, componenti tipizzati.',
+    en: 'User interface for an e-commerce platform with a dynamic cart, product filters and checkout flow, typed components.',
+  },
+  'proj-desc-3': {
+    it: 'Dashboard interattiva per visualizzazione dati in real-time, con grafici dinamici, filtri avanzati e architettura a moduli.',
+    en: 'Interactive dashboard for real-time data visualization, with dynamic charts, advanced filters and a modular architecture.',
+  },
+-->

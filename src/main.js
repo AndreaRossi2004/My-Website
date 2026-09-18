@@ -108,38 +108,6 @@
   sections.forEach((s) => obs.observe(s));
 })();
 
-/* ─── Mini terminal typing word swap ─── */
-(function () {
-  const el = document.getElementById("status-tw");
-  if (!el) return;
-  const words = ["freelance", "collaborations", "internships", "new projects"];
-  let wi = 0;
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  async function type(w) {
-    for (let i = 1; i <= w.length; i++) {
-      el.textContent = w.slice(0, i);
-      await sleep(70 + Math.random() * 35);
-    }
-  }
-  async function erase() {
-    const w = el.textContent;
-    for (let i = w.length - 1; i >= 0; i--) {
-      el.textContent = w.slice(0, i);
-      await sleep(38);
-    }
-  }
-  (async function loop() {
-    await sleep(1800);
-    while (true) {
-      await type(words[wi]);
-      await sleep(2400);
-      await erase();
-      await sleep(280);
-      wi = (wi + 1) % words.length;
-    }
-  })();
-})();
-
 /* ─── Copy email button ─── */
 (function () {
   const btn = document.getElementById("copy-email");
@@ -161,32 +129,7 @@
   });
 })();
 
-/* ─── Generate weekly heatmap ─── */
-(function () {
-  const grid = document.getElementById("heat-grid");
-  if (!grid) return;
-  // 5 days × 20 weeks = 100 cells; pseudo-random distribution weighted toward red
-  // pattern: increasing intensity toward recent weeks
-  const cells = [];
-  for (let r = 0; r < 5; r++) {
-    for (let c = 0; c < 20; c++) {
-      // bias toward higher levels in recent (right-side) weeks
-      const recency = c / 20;
-      const noise = Math.random();
-      let lv;
-      const score = recency * 0.55 + noise * 0.6;
-      if (score < 0.25) lv = "";
-      else if (score < 0.45) lv = "l1";
-      else if (score < 0.65) lv = "l2";
-      else if (score < 0.85) lv = "l3";
-      else lv = "l4";
-      cells.push(`<div class="heat-cell ${lv}"></div>`);
-    }
-  }
-  grid.innerHTML = cells.join("");
-})();
-
-/* ─── Manifesto: rotating word, counters, pulse row ─── */
+/* ─── Manifesto: rotating word, counters ─── */
 (function () {
   const rotator = document.getElementById("m-rotator");
   if (rotator) {
@@ -222,40 +165,16 @@
     const prefix = el.dataset.prefix || '';
     setTimeout(() => tick(el, to, 1400 + i * 200, prefix), 900 + i * 180);
   });
-
-  // Pulse row: ripple a single "on" through the dots
-  const pulse = document.getElementById("pulse-row");
-  if (pulse) {
-    const dots = pulse.querySelectorAll("span");
-    let pi = 0;
-    setInterval(() => {
-      dots.forEach((d) => d.classList.remove("on"));
-      dots[pi].classList.add("on");
-      pi = (pi + 1) % dots.length;
-    }, 220);
-  }
-})();
-
-/* ─── Clock in status bar ─── */
-(function () {
-  const el = document.getElementById("clock");
-  if (!el) return;
-  function tick() {
-    const d = new Date();
-    el.textContent = d.toTimeString().slice(0, 5);
-  }
-  tick();
-  setInterval(tick, 30000);
 })();
 
 /* ─── Language toggle ─── */
 (function () {
   const T = {
     'hero-subline': {
-      it: '<span class="red">//</span> Digital developer &amp; designer. Costruisco interfacce <strong>pulite</strong>, sistemi <strong>solidi</strong> e prodotti web che hanno un\'<strong>identità</strong>.',
-      en: '<span class="red">//</span> Digital developer &amp; designer. I build <strong>clean</strong> interfaces, <strong>solid</strong> systems and web products with a distinct <strong>identity</strong>.',
+      it: '<span class="red">//</span> Digital developer. Costruisco interfacce <strong>pulite</strong>, sistemi <strong>solidi</strong> e prodotti web che hanno un\'<strong>identità</strong>, con particolare attenzione anche alla <strong>sicurezza</strong>.',
+      en: '<span class="red">//</span> Digital developer. I build <strong>clean</strong> interfaces, <strong>solid</strong> systems and web products with a distinct <strong>identity</strong>, with particular attention to <strong>security</strong> as well.',
     },
-    'btn-primary':   { it: 'Esplora i progetti', en: 'Explore projects' },
+    'btn-primary':   { it: 'Scopri di più', en: 'Learn more' },
     'btn-ghost':     { it: 'Contattami',          en: 'Contact me' },
     'm-prefix':      { it: '// Costruisco',        en: '// I build' },
     'mword-0': { it: 'interfacce', en: 'interfaces' },
@@ -268,24 +187,12 @@
       en: 'I build<br>digital products<span class="accent">.</span>',
     },
     'about-p1': {
-      it: 'Studente presso <strong>ITS Digital Academy</strong>. Costruisco interfacce e sistemi web curati, unendo <strong>estetica</strong> e <strong>funzionalità</strong>.',
-      en: 'Student at <strong>ITS Digital Academy</strong>. I build polished web interfaces and systems, blending <strong>aesthetics</strong> and <strong>functionality</strong>.',
+      it: 'Studente presso <strong>ITS Digital Academy</strong>. Costruisco interfacce e sistemi web curati, unendo <strong>estetica</strong>, <strong>funzionalità</strong> e <strong>sicurezza</strong>.',
+      en: 'Student at <strong>ITS Digital Academy</strong>. I build polished web interfaces and systems, blending <strong>aesthetics</strong>, <strong>functionality</strong> and <strong>security</strong>.',
     },
     'about-p2': {
       it: 'Appassionato di <strong>offensive security</strong> penetration testing ed exploit development.',
       en: 'Passionate about <strong>offensive security</strong> penetration testing and exploit development.',
-    },
-    'proj-desc-1': {
-      it: 'Sito personale sviluppato come CV digitale, con canvas plexus, effetto parallax e un\'estetica developer-tools curata nei minimi dettagli.',
-      en: 'Personal site built as a digital CV, with a plexus canvas, parallax effect and a meticulously crafted developer-tools aesthetic.',
-    },
-    'proj-desc-2': {
-      it: 'Interfaccia utente per piattaforma e-commerce con carrello dinamico, filtri prodotto e checkout flow, componenti tipizzati.',
-      en: 'User interface for an e-commerce platform with a dynamic cart, product filters and checkout flow, typed components.',
-    },
-    'proj-desc-3': {
-      it: 'Dashboard interattiva per visualizzazione dati in real-time, con grafici dinamici, filtri avanzati e architettura a moduli.',
-      en: 'Interactive dashboard for real-time data visualization, with dynamic charts, advanced filters and a modular architecture.',
     },
     'contacts-h2': {
       it: 'Parliamo<span class="accent">.</span><br>Costruiamo<br>qualcosa.',
