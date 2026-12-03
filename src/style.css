@@ -308,6 +308,7 @@ main {
 
 .hero-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 14px;
   animation: title-in 0.9s ease 1s both;
 }
@@ -566,6 +567,8 @@ main {
   gap: 64px;
   align-items: center;
 }
+/* senza questo i nastri (white-space: nowrap) allargano la colonna della griglia */
+.about-grid > * { min-width: 0; }
 
 .about-bio h2 {
   font-family: var(--font-body);
@@ -717,11 +720,22 @@ footer {
 }
 
 @media (max-width: 700px) {
-  .topbar { padding: 0 16px; gap: 12px; }
+  .topbar { padding: 0 16px; gap: 12px; justify-content: flex-start; }
+  .nav { gap: 20px; }
+  .lang-toggle { right: 16px; }
   .section { padding: 60px 24px 80px; }
   .hero { padding: 40px 24px 60px; }
   .hero h1 { font-size: clamp(3.2rem, 14vw, 5rem); }
   .hero-meta-grid { grid-template-columns: 1fr 1fr; gap: 22px; }
   .contact-row { grid-template-columns: 1fr auto; }
   .contact-row .cr-label { grid-column: 1 / -1; }
+  .contact-row .cr-val { min-width: 0; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 400px) {
+  .manifesto { padding: 22px 18px; }
+  .m-counters { gap: 10px; }
+  .m-counter .lbl { font-size: 11px; letter-spacing: 0.08em; }
+  .contact-row { padding: 16px 14px; gap: 8px; }
+  .contact-row .cr-val { font-size: 14px; }
 }

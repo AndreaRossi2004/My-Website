@@ -112,19 +112,26 @@
 (function () {
   const btn = document.getElementById("copy-email");
   if (!btn) return;
+  const icon = btn.querySelector("svg");
+  const label = btn.querySelector("[data-i18n]");
+  const copyIcon = icon.innerHTML;
+  let resetTimer;
+
+  // cambia la chiave i18n dell'etichetta, così il cambio lingua vale in entrambi gli stati
+  function setCopied(copied) {
+    icon.innerHTML = copied ? '<path d="M20 6L9 17l-5-5"/>' : copyIcon;
+    label.dataset.i18n = copied ? "copy-email-done" : "copy-email-btn";
+    label.textContent = window.__t(label.dataset.i18n);
+    btn.style.color = copied ? "#3ddc84" : "";
+    btn.style.borderColor = copied ? "rgba(61,220,132,0.35)" : "";
+  }
+
   btn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(btn.dataset.email);
-      const orig = btn.innerHTML;
-      btn.innerHTML =
-        `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <span>${(window.__lang || 'it') === 'it' ? 'Copiata!' : 'Copied!'}</span>`;
-      btn.style.color = "#3ddc84";
-      btn.style.borderColor = "rgba(61,220,132,0.35)";
-      setTimeout(() => {
-        btn.innerHTML = orig;
-        btn.style.color = "";
-        btn.style.borderColor = "";
-      }, 1800);
+      clearTimeout(resetTimer);
+      setCopied(true);
+      resetTimer = setTimeout(() => setCopied(false), 1800);
     } catch (e) {}
   });
 })();
@@ -191,8 +198,8 @@
       en: 'Student at <strong>ITS Digital Academy</strong>. I build polished web interfaces and systems, blending <strong>aesthetics</strong>, <strong>functionality</strong> and <strong>security</strong>.',
     },
     'about-p2': {
-      it: 'Appassionato di <strong>offensive security</strong> penetration testing ed exploit development.',
-      en: 'Passionate about <strong>offensive security</strong> penetration testing and exploit development.',
+      it: 'Appassionato di <strong>offensive security</strong>, penetration testing ed exploit development.',
+      en: 'Passionate about <strong>offensive security</strong>, penetration testing and exploit development.',
     },
     'contacts-h2': {
       it: 'Parliamo<span class="accent">.</span><br>Costruiamo<br>qualcosa.',
@@ -203,7 +210,10 @@
       en: 'I\'m available for <strong style="color:var(--fg)">collaborations</strong>, <strong style="color:var(--fg)">internships</strong> and new opportunities. I always reply within 24h.',
     },
     'copy-email-btn': { it: 'Copia email', en: 'Copy email' },
+    'copy-email-done': { it: 'Copiata!', en: 'Copied!' },
   };
+
+  window.__t = (key) => T[key][window.__lang];
 
   function applyLang(l) {
     window.__lang = l;
