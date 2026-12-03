@@ -9,70 +9,123 @@
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
 
-  const COUNT = 80;
+  const AREA_PER_POINT = 9000; // px² CSS: stessa densità su ogni schermo
+  const MIN_POINTS = 25;
+  const MAX_POINTS = 180;
   const SPEED = 0.28;
-  const MAX_DIST = 150;
+  const FRAME_MS = 1000 / 60; // SPEED è riferita a 60 fps
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   let pts = [];
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let maxDist = 150;
+  let frameId = 0;
+  let lastTime = null;
 
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-
-  function init() {
-    pts = Array.from({ length: COUNT }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
+  function newPoint() {
+    return {
+      x: Math.random() * width,
+      y: Math.random() * height,
       vx: (Math.random() - 0.5) * SPEED,
       vy: (Math.random() - 0.5) * SPEED,
       r: Math.random() * 1.3 + 0.6,
-    }));
+    };
   }
 
-  function tick() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (const p of pts) {
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+  function resize() {
+    const oldWidth = width;
+    const oldHeight = height;
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    // disegna alla risoluzione reale dello schermo (limitata a 2x per le prestazioni)
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    maxDist = width <= 700 ? 110 : 150;
+
+    // riadatta i punti esistenti invece di rigenerarli
+    if (oldWidth && oldHeight) {
+      for (const p of pts) {
+        p.x *= width / oldWidth;
+        p.y *= height / oldHeight;
+      }
     }
+
+    // il numero cambia solo con la larghezza: la barra del browser mobile modifica solo l'altezza
+    if (width !== oldWidth) {
+      const wanted = Math.round((width * height) / AREA_PER_POINT);
+      const count = Math.min(MAX_POINTS, Math.max(MIN_POINTS, wanted));
+      while (pts.length < count) pts.push(newPoint());
+      pts.length = count;
+    }
+
+    draw();
+  }
+
+  function move(step) {
+    for (const p of pts) {
+      p.x += p.vx * step;
+      p.y += p.vy * step;
+      if (p.x < 0) { p.x = 0; p.vx = Math.abs(p.vx); }
+      if (p.x > width) { p.x = width; p.vx = -Math.abs(p.vx); }
+      if (p.y < 0) { p.y = 0; p.vy = Math.abs(p.vy); }
+      if (p.y > height) { p.y = height; p.vy = -Math.abs(p.vy); }
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    ctx.lineWidth = 0.6;
     for (let i = 0; i < pts.length - 1; i++) {
       for (let j = i + 1; j < pts.length; j++) {
         const dx = pts[i].x - pts[j].x;
         const dy = pts[i].y - pts[j].y;
         const d = Math.hypot(dx, dy);
-        if (d > MAX_DIST) continue;
-        const alpha = (1 - d / MAX_DIST) * 0.42;
+        if (d > maxDist) continue;
+        const alpha = (1 - d / maxDist) * 0.42;
         ctx.strokeStyle = `rgba(230, 57, 70, ${alpha})`;
-        ctx.lineWidth = 0.6;
         ctx.beginPath();
         ctx.moveTo(pts[i].x, pts[i].y);
         ctx.lineTo(pts[j].x, pts[j].y);
         ctx.stroke();
       }
     }
-    ctx.shadowBlur = 6;
+    ctx.shadowBlur = 6 * dpr; // l'ombra non segue la trasformazione del canvas
     ctx.shadowColor = "#e63946";
+    ctx.fillStyle = "#ff5a6a";
     for (const p of pts) {
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = "#ff5a6a";
       ctx.fill();
     }
     ctx.shadowBlur = 0;
-    requestAnimationFrame(tick);
+  }
+
+  function tick(now) {
+    // movimento in base al tempo trascorso, uguale a 60 e a 120 Hz
+    const step = lastTime === null ? 0 : Math.min((now - lastTime) / FRAME_MS, 3);
+    lastTime = now;
+    move(step);
+    draw();
+    frameId = requestAnimationFrame(tick);
+  }
+
+  // con "riduci movimento" attivo lo sfondo resta fermo
+  function applyMotionPreference() {
+    cancelAnimationFrame(frameId);
+    lastTime = null;
+    if (reducedMotion.matches) draw();
+    else frameId = requestAnimationFrame(tick);
   }
 
   resize();
-  init();
-  tick();
+  applyMotionPreference();
 
-  window.addEventListener("resize", () => {
-    resize();
-    init();
-  });
+  window.addEventListener("resize", resize);
+  reducedMotion.addEventListener("change", applyMotionPreference);
 })();
 
 /* ─── Scroll reveal ─── */

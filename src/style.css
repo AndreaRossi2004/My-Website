@@ -590,17 +590,6 @@ main {
 
 .about-bio p strong { color: var(--fg); font-weight: 600; }
 
-.about-quote {
-  margin-top: 28px;
-  padding: 16px 20px;
-  border-left: 2px solid var(--red);
-  background: rgba(230,57,70,0.04);
-  font-family: var(--font-mono);
-  font-size: 16px;
-  color: var(--fg-2);
-}
-.about-quote span { color: var(--red); }
-
 /* ───────────────── Contacts ───────────────── */
 
 .contacts-grid {
@@ -610,6 +599,7 @@ main {
   row-gap: 24px;
   align-items: center;
 }
+.contacts-body { min-width: 0; }
 
 .contacts-heading {
   font-family: var(--font-body);
@@ -624,7 +614,7 @@ main {
   font-size: 18px;
   line-height: 1.85;
   max-width: 480px;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 
 /* Contact links list */
